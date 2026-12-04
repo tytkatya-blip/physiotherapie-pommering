@@ -1,4 +1,149 @@
 (() => {
+  const header = document.querySelector('[data-header]');
+
+  if (header) {
+    const updateHeaderShadow = () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 0);
+    };
+
+    window.addEventListener('scroll', updateHeaderShadow, { passive: true });
+    updateHeaderShadow();
+  }
+
+  const revealItems = Array.from(document.querySelectorAll([
+    '.hero-content > h1',
+    '.hero-content > p',
+    '.hero-content > .hero-actions',
+    '.benefits-grid > article',
+    '.section-heading > *',
+    '.services .section-action',
+    '.practice-heading > *',
+    '.gallery-viewport',
+    '.gallery-pagination',
+    '.process-list',
+    '.process .section-action',
+    '.faq-layout > h2',
+    '.faq-list > details',
+    '.contact-details > .contact-practice-name',
+    '.contact-overview',
+    '.contact-details > .contact-hours',
+    '.contact-details > .contact-social',
+    '.directions-card',
+    '.footer-inner'
+  ].join(',')));
+  const rowRevealGrids = Array.from(document.querySelectorAll('.services-grid, .team-grid'));
+  const rowRevealItems = rowRevealGrids.flatMap((grid) => Array.from(grid.children));
+
+  if (revealItems.length || rowRevealItems.length) {
+    const revealReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const heroDescription = document.querySelector('.hero-content > p');
+    const heroAnimationDuration = 850;
+    const heroStagger = 300;
+    let heroDescriptionReadyAt = 0;
+
+    [...revealItems, ...rowRevealItems].forEach((item) => item.classList.add('reveal-item'));
+
+    if (heroDescription) {
+      const descriptionBounds = heroDescription.getBoundingClientRect();
+      const isDescriptionVisible = descriptionBounds.top < window.innerHeight * 0.92
+        && descriptionBounds.bottom > 0;
+
+      if (isDescriptionVisible) {
+        heroDescriptionReadyAt = performance.now() + heroStagger + heroAnimationDuration;
+      }
+    }
+
+    const revealVisibleItems = (items) => {
+      let heroIndex = 0;
+      let regularIndex = 0;
+
+      items
+        .sort((a, b) => {
+          const verticalDifference = a.boundingClientRect.top - b.boundingClientRect.top;
+          return Math.abs(verticalDifference) > 8
+            ? verticalDifference
+            : a.boundingClientRect.left - b.boundingClientRect.left;
+        })
+        .forEach((entry) => {
+          const isHeroItem = Boolean(entry.target.closest('.hero-content'));
+          const revealIndex = isHeroItem ? heroIndex++ : regularIndex++;
+          const stagger = isHeroItem ? heroStagger : 360;
+          const now = performance.now();
+          let delay = revealIndex * stagger;
+
+          if (entry.target === heroDescription) {
+            heroDescriptionReadyAt = now + delay + heroAnimationDuration;
+          }
+
+          if (entry.target.matches('.benefits-grid > article')) {
+            delay += Math.max(0, heroDescriptionReadyAt - now);
+          }
+
+          entry.target.style.setProperty('--reveal-delay', `${Math.round(delay)}ms`);
+          entry.target.classList.add('is-revealed');
+        });
+    };
+
+    if (revealReducedMotion.matches || !('IntersectionObserver' in window)) {
+      [...revealItems, ...rowRevealItems].forEach((item) => item.classList.add('is-revealed'));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          const visibleEntries = entries.filter((entry) => entry.isIntersecting);
+
+          revealVisibleItems(visibleEntries);
+          visibleEntries.forEach((entry) => revealObserver.unobserve(entry.target));
+        },
+        {
+          rootMargin: '0px 0px -8% 0px',
+          threshold: 0.12
+        }
+      );
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+
+      const rowRevealObserver = new IntersectionObserver(
+        (entries) => {
+          const visibleItems = entries
+            .filter((entry) => entry.isIntersecting)
+            .map((entry) => entry.target);
+
+          rowRevealGrids.forEach((grid) => {
+            const cards = Array.from(grid.children);
+            const rows = [];
+
+            cards.forEach((card) => {
+              const cardTop = card.getBoundingClientRect().top;
+              const row = rows.find((currentRow) => Math.abs(currentRow.top - cardTop) <= 8);
+
+              if (row) {
+                row.cards.push(card);
+              } else {
+                rows.push({ top: cardTop, cards: [card] });
+              }
+            });
+
+            const visibleRows = rows.filter((row) => row.cards.some((card) => visibleItems.includes(card)));
+
+            visibleRows.forEach((row, rowIndex) => {
+              row.cards.forEach((card) => {
+                card.style.setProperty('--reveal-delay', `${rowIndex * 360}ms`);
+                card.classList.add('is-revealed');
+                rowRevealObserver.unobserve(card);
+              });
+            });
+          });
+        },
+        {
+          rootMargin: '0px 0px -8% 0px',
+          threshold: 0.12
+        }
+      );
+
+      rowRevealItems.forEach((item) => rowRevealObserver.observe(item));
+    }
+  }
+
   const menuToggle = document.querySelector('[data-menu-toggle]');
   const menu = document.querySelector('[data-menu]');
 
@@ -142,6 +287,71 @@
       );
 
       slides.forEach((slide) => observer.observe(slide));
+    }
+  }
+
+  const process = document.querySelector('[data-process]');
+
+  if (process) {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let startTimer = 0;
+    let observer;
+
+    const startAnimation = () => {
+      window.clearTimeout(startTimer);
+      startTimer = 0;
+      process.classList.add('is-animated');
+      observer?.disconnect();
+    };
+
+    const scheduleAnimation = () => {
+      if (process.classList.contains('is-animated') || startTimer) {
+        return;
+      }
+
+      if (reducedMotion.matches) {
+        startAnimation();
+        return;
+      }
+
+      startTimer = window.setTimeout(startAnimation, 3000);
+    };
+
+    const cancelPendingAnimation = () => {
+      if (startTimer) {
+        window.clearTimeout(startTimer);
+        startTimer = 0;
+      }
+    };
+
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            scheduleAnimation();
+          } else {
+            cancelPendingAnimation();
+          }
+        },
+        { threshold: 0.2 }
+      );
+
+      observer.observe(process);
+    } else {
+      const checkProcessVisibility = () => {
+        const bounds = process.getBoundingClientRect();
+        const isVisible = bounds.top < window.innerHeight * 0.8 && bounds.bottom > 0;
+
+        if (isVisible) {
+          scheduleAnimation();
+        } else {
+          cancelPendingAnimation();
+        }
+      };
+
+      window.addEventListener('scroll', checkProcessVisibility, { passive: true });
+      window.addEventListener('resize', checkProcessVisibility);
+      checkProcessVisibility();
     }
   }
 
