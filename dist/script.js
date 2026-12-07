@@ -1,4 +1,24 @@
 (() => {
+  const resetScrollStorageKey = 'pommering-reset-scroll';
+
+  try {
+    if (window.sessionStorage.getItem(resetScrollStorageKey) === 'true') {
+      window.sessionStorage.removeItem(resetScrollStorageKey);
+
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+
+      const resetScrollPosition = () => window.scrollTo(0, 0);
+
+      resetScrollPosition();
+      window.requestAnimationFrame(resetScrollPosition);
+      window.addEventListener('pageshow', resetScrollPosition, { once: true });
+    }
+  } catch (error) {
+    // The logo still reloads the page when session storage is unavailable.
+  }
+
   const header = document.querySelector('[data-header]');
 
   if (header) {
@@ -9,6 +29,30 @@
     window.addEventListener('scroll', updateHeaderShadow, { passive: true });
     updateHeaderShadow();
   }
+
+  document.querySelectorAll('.brand, .footer-brand').forEach((logoLink) => {
+    logoLink.addEventListener('click', (event) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      event.preventDefault();
+
+      try {
+        window.sessionStorage.setItem(resetScrollStorageKey, 'true');
+      } catch (error) {
+        // Continue with the reload when session storage is unavailable.
+      }
+
+      if ('scrollRestoration' in window.history) {
+        window.history.scrollRestoration = 'manual';
+      }
+
+      window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+      window.scrollTo(0, 0);
+      window.location.reload();
+    });
+  });
 
   const revealItems = Array.from(document.querySelectorAll([
     '.hero-content > h1',
@@ -38,11 +82,13 @@
   if (revealItems.length || rowRevealItems.length) {
     const revealReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const revealStagger = 90;
+    const benefitStagger = 120;
 
     [...revealItems, ...rowRevealItems].forEach((item) => item.classList.add('reveal-item'));
 
     const revealVisibleItems = (items) => {
       let heroIndex = 0;
+      let benefitIndex = 0;
       let regularIndex = 0;
 
       items
@@ -56,7 +102,7 @@
           const isHeroItem = Boolean(entry.target.closest('.hero-content'));
           const isBenefitItem = entry.target.matches('.benefits-grid > article');
           const delay = isBenefitItem
-            ? 0
+            ? benefitIndex++ * benefitStagger
             : (isHeroItem ? heroIndex++ : regularIndex++) * revealStagger;
 
           entry.target.style.setProperty('--reveal-delay', `${Math.round(delay)}ms`);
@@ -76,8 +122,8 @@
             : visibleEntries;
 
           if (isHeroTitleVisible) {
-            benefitItems.forEach((item) => {
-              item.style.setProperty('--reveal-delay', '0ms');
+            benefitItems.forEach((item, index) => {
+              item.style.setProperty('--reveal-delay', `${index * benefitStagger}ms`);
               item.classList.add('is-revealed');
               revealObserver.unobserve(item);
             });
@@ -556,7 +602,6 @@
   const gallery = document.querySelector('[data-gallery]');
 
   if (gallery) {
-    const frame = gallery.querySelector('.gallery-frame');
     const viewport = gallery.querySelector('[data-gallery-viewport]');
     const slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
     const controls = Array.from(gallery.querySelectorAll('[data-gallery-index]'));
@@ -564,12 +609,58 @@
     const nextControl = gallery.querySelector('[data-gallery-next]');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const autoplayDelay = 4000;
+    const slideTransitionDuration = 850;
+    const manualSlideTransitionDuration = 650;
     let activeIndex = 0;
     let autoplayTimer = 0;
-    let controlTransitionTimer = 0;
+    let galleryAnimationFrame = 0;
     let isGalleryVisible = !('IntersectionObserver' in window);
     let isPointerOverGallery = false;
     let isFocusWithinGallery = false;
+
+    const cancelGalleryAnimation = () => {
+      if (galleryAnimationFrame) {
+        window.cancelAnimationFrame(galleryAnimationFrame);
+        galleryAnimationFrame = 0;
+      }
+
+      viewport.classList.remove('is-animating');
+    };
+
+    const animateGalleryScroll = (targetScrollLeft, duration = slideTransitionDuration) => {
+      const startScrollLeft = viewport.scrollLeft;
+      const scrollDistance = targetScrollLeft - startScrollLeft;
+
+      if (Math.abs(scrollDistance) < 1) {
+        viewport.scrollLeft = targetScrollLeft;
+        return;
+      }
+
+      if (galleryAnimationFrame) {
+        window.cancelAnimationFrame(galleryAnimationFrame);
+      }
+
+      viewport.classList.add('is-animating');
+      const startTime = performance.now();
+
+      const updateScroll = (currentTime) => {
+        const progress = Math.min((currentTime - startTime) / duration, 1);
+        const easedProgress = -(Math.cos(Math.PI * progress) - 1) / 2;
+
+        viewport.scrollLeft = startScrollLeft + (scrollDistance * easedProgress);
+
+        if (progress < 1) {
+          galleryAnimationFrame = window.requestAnimationFrame(updateScroll);
+          return;
+        }
+
+        viewport.scrollLeft = targetScrollLeft;
+        galleryAnimationFrame = 0;
+        viewport.classList.remove('is-animating');
+      };
+
+      galleryAnimationFrame = window.requestAnimationFrame(updateScroll);
+    };
 
     const setActiveControl = (nextActiveIndex) => {
       const boundedIndex = Math.min(Math.max(nextActiveIndex, 0), slides.length - 1);
@@ -584,24 +675,21 @@
       nextControl?.toggleAttribute('disabled', boundedIndex === slides.length - 1);
     };
 
-    const showSlide = (nextIndex, behavior = 'auto') => {
+    const showSlide = (nextIndex, behavior = 'auto', duration = slideTransitionDuration) => {
       const boundedIndex = Math.min(Math.max(nextIndex, 0), slides.length - 1);
       const slide = slides[boundedIndex];
 
       if (slide && viewport) {
-        window.clearTimeout(controlTransitionTimer);
-        frame?.classList.toggle('is-transitioning', behavior === 'smooth');
-
-        if (behavior === 'smooth') {
-          controlTransitionTimer = window.setTimeout(() => {
-            frame?.classList.remove('is-transitioning');
-            controlTransitionTimer = 0;
-          }, 700);
-        }
-
         activeIndex = boundedIndex;
         setActiveControl(activeIndex);
-        viewport.scrollTo({ left: slide.offsetLeft - viewport.offsetLeft, behavior });
+        const targetScrollLeft = slide.offsetLeft - slides[0].offsetLeft;
+
+        if (behavior === 'smooth') {
+          animateGalleryScroll(targetScrollLeft, duration);
+        } else {
+          cancelGalleryAnimation();
+          viewport.scrollTo({ left: targetScrollLeft, behavior: 'auto' });
+        }
       }
     };
 
@@ -634,7 +722,7 @@
     };
 
     const selectSlide = (nextIndex) => {
-      showSlide(nextIndex, reducedMotion.matches ? 'auto' : 'smooth');
+      showSlide(nextIndex, reducedMotion.matches ? 'auto' : 'smooth', manualSlideTransitionDuration);
       startAutoplay();
     };
 
@@ -651,6 +739,9 @@
     nextControl?.addEventListener('click', () => {
       selectSlide(activeIndex + 1);
     });
+
+    viewport?.addEventListener('pointerdown', cancelGalleryAnimation, { passive: true });
+    viewport?.addEventListener('wheel', cancelGalleryAnimation, { passive: true });
 
     gallery.addEventListener('mouseenter', () => {
       isPointerOverGallery = true;
