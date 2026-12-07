@@ -251,7 +251,7 @@ h3 {
   line-height: 1.5;
   text-align: center;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .button-primary {
@@ -273,6 +273,12 @@ h3 {
 
 .button:hover {
   text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    transform: scale(1.03);
+  }
 }
 
 .button-primary:hover {
