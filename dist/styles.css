@@ -16,7 +16,7 @@
 
 @font-face {
   font-family: "Lato";
-  src: url("assets/fonts/Lato-Medium.ttf") format("truetype");
+  src: url("assets/fonts/Lato-Medium.woff2") format("woff2");
   font-style: normal;
   font-weight: 500;
   font-display: swap;
@@ -24,7 +24,7 @@
 
 @font-face {
   font-family: "Lato";
-  src: url("assets/fonts/Lato-SemiBold.ttf") format("truetype");
+  src: url("assets/fonts/Lato-SemiBold.woff2") format("woff2");
   font-style: normal;
   font-weight: 600;
   font-display: swap;
