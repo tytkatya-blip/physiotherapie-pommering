@@ -85,8 +85,12 @@
           <a href="#praxis">Die Praxis</a>
           <a href="#faq">FAQ</a>
           <a href="#kontakt">Kontakt</a>
-          <a class="phone-link" href="tel:+4942823945">+49 4282 3945</a>
-          <a class="button button-primary header-cta" href="#kontakt">Termin anfragen</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a class="phone-link" href="tel:+4942823945">
+            <img class="phone-icon" src="assets/media/icon-phone.svg" width="20" height="20" alt="">
+            <span>+49 4282 3945</span>
+          </a>
+          <a class="button button-primary header-cta" href="#kontakt" data-callback-open>Rückruf anfordern</a>
         </nav>
       </div>
     </header>
@@ -125,7 +129,7 @@
             <h1 id="hero-title">Physiotherapie für mehr Beweglichkeit und Lebensqualität</h1>
             <p>Individuelle Behandlung, persönliche Betreuung und ganzheitliche Therapie – für Ihre Gesundheit und Ihr Wohlbefinden.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#kontakt">Termin anfragen</a>
+              <a class="button button-primary" href="#kontakt" data-callback-open>Rückruf anfordern</a>
               <a class="button button-outline" href="#leistungen">Unsere Leistungen</a>
             </div>
           </div>
@@ -162,40 +166,41 @@
 
           <div class="services-grid">
             <article class="service-card">
-              <img src="assets/media/icon-service-01.svg" width="56" height="56" alt="" aria-hidden="true">
+              <img class="service-card-icon" src="assets/media/icon-service-01.svg" width="58" height="56" alt="" aria-hidden="true">
               <h3>Krankengymnastik</h3>
               <p>Beweglichkeit fördern und Beschwerden gezielt behandeln.</p>
+              <img class="service-card-decoration" src="assets/media/decor-service-01.svg" width="107" height="248" alt="" aria-hidden="true">
             </article>
             <article class="service-card">
-              <img src="assets/media/icon-service-02.svg" width="56" height="56" alt="" aria-hidden="true">
+              <img class="service-card-icon" src="assets/media/icon-service-02.svg" width="56" height="56" alt="" aria-hidden="true">
               <h3>Manuelle Therapie</h3>
               <p>Bewegungsstörungen lösen und die Funktion verbessern.</p>
             </article>
             <article class="service-card">
-              <img src="assets/media/icon-service-03.svg" width="56" height="56" alt="" aria-hidden="true">
+              <img class="service-card-icon" src="assets/media/icon-service-03.svg" width="56" height="56" alt="" aria-hidden="true">
               <h3>Klassische Massagetherapie</h3>
               <p>Verspannungen lösen und das Wohlbefinden steigern.</p>
+              <img class="service-card-decoration service-card-decoration-03" src="assets/media/decor-service-03.svg" width="116" height="248" alt="" aria-hidden="true">
             </article>
             <article class="service-card">
-              <img src="assets/media/icon-service-04.svg" width="56" height="56" alt="" aria-hidden="true">
+              <img class="service-card-icon" src="assets/media/icon-service-04.svg" width="57" height="56" alt="" aria-hidden="true">
               <h3>Lymphdrainage</h3>
               <p>Den Lymphfluss anregen und Schwellungen reduzieren.</p>
+              <img class="service-card-decoration service-card-decoration-04" src="assets/media/decor-service-04.svg" width="118" height="248" alt="" aria-hidden="true">
             </article>
             <article class="service-card">
-              <img src="assets/media/icon-service-05.svg" width="56" height="56" alt="" aria-hidden="true">
+              <img class="service-card-icon" src="assets/media/icon-service-05.svg" width="57" height="56" alt="" aria-hidden="true">
               <h3>Wärme- &amp; Kältetherapie</h3>
               <p>Muskelverspannungen lockern und die Regeneration unterstützen.</p>
             </article>
             <article class="service-card">
-              <img src="assets/media/icon-service-06.svg" width="56" height="56" alt="" aria-hidden="true">
+              <img class="service-card-icon" src="assets/media/icon-service-06.svg" width="58" height="56" alt="" aria-hidden="true">
               <h3>Weitere Leistungen</h3>
               <p>z. B. Kinesio-Taping, Hausbesuche und individuelle Therapieangebote.</p>
+              <img class="service-card-decoration service-card-decoration-06" src="assets/media/decor-service-06.svg" width="107" height="248" alt="" aria-hidden="true">
             </article>
           </div>
 
-          <div class="section-action">
-            <a class="button button-primary" href="#kontakt">Termin anfragen</a>
-          </div>
         </div>
       </section>
 
@@ -207,46 +212,52 @@
           </div>
 
           <div class="team-grid">
-            <article class="team-card">
+            <article class="team-card" tabindex="0">
               <img src="assets/media/team-01.webp" width="615" height="630" loading="lazy" alt="Porträt von Daniela Pommering">
               <div class="team-card-copy">
                 <h3>Daniela Pommering</h3>
-                <p>Inhaberin &amp; Physiotherapeutin</p>
+                <p class="team-card-role">Inhaberin &amp; Physiotherapeutin</p>
+                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
               </div>
             </article>
-            <article class="team-card">
+            <article class="team-card" tabindex="0">
               <img src="assets/media/team-02.webp" width="615" height="630" loading="lazy" alt="Porträt eines Teammitglieds der Praxis">
               <div class="team-card-copy">
                 <h3>Teammitglied</h3>
-                <p>Physiotherapeutin</p>
+                <p class="team-card-role">Physiotherapeutin</p>
+                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
               </div>
             </article>
-            <article class="team-card">
+            <article class="team-card" tabindex="0">
               <img src="assets/media/team-03.webp" width="615" height="630" loading="lazy" alt="Porträt eines Teammitglieds der Praxis">
               <div class="team-card-copy">
                 <h3>Teammitglied</h3>
-                <p>Physiotherapeutin</p>
+                <p class="team-card-role">Physiotherapeutin</p>
+                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
               </div>
             </article>
-            <article class="team-card">
+            <article class="team-card" tabindex="0">
               <img src="assets/media/team-04.webp" width="615" height="630" loading="lazy" alt="Porträt eines Teammitglieds der Praxis">
               <div class="team-card-copy">
                 <h3>Teammitglied</h3>
-                <p>Physiotherapeutin</p>
+                <p class="team-card-role">Physiotherapeutin</p>
+                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
               </div>
             </article>
-            <article class="team-card">
+            <article class="team-card" tabindex="0">
               <img src="assets/media/team-05.webp" width="615" height="630" loading="lazy" alt="Porträt eines Teammitglieds der Praxis">
               <div class="team-card-copy">
                 <h3>Teammitglied</h3>
-                <p>Physiotherapeutin</p>
+                <p class="team-card-role">Physiotherapeutin</p>
+                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
               </div>
             </article>
-            <article class="team-card">
+            <article class="team-card" tabindex="0">
               <img src="assets/media/team-06.webp" width="615" height="630" loading="lazy" alt="Porträt eines Teammitglieds der Praxis">
               <div class="team-card-copy">
                 <h3>Teammitglied</h3>
-                <p>Physiotherapeutin</p>
+                <p class="team-card-role">Physiotherapeutin</p>
+                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
               </div>
             </article>
           </div>
@@ -260,28 +271,44 @@
         </div>
 
         <div class="gallery" data-gallery>
-          <div class="gallery-viewport" tabindex="0" aria-label="Bildergalerie der Praxis" data-gallery-viewport>
-            <figure class="gallery-slide" id="gallery-image-1">
-              <img src="assets/media/img-practice-01.webp" width="2880" height="1331" loading="lazy" alt="Heller Behandlungsraum mit grüner Therapieliege">
-            </figure>
-            <figure class="gallery-slide" id="gallery-image-2">
-              <img src="assets/media/img-practice-02.webp" width="2880" height="1331" loading="lazy" alt="Einblick in die Räume der Physiotherapiepraxis">
-            </figure>
-            <figure class="gallery-slide" id="gallery-image-3">
-              <img src="assets/media/img-practice-03.webp" width="2880" height="1331" loading="lazy" alt="Moderner Therapieraum der Praxis">
-            </figure>
-            <figure class="gallery-slide" id="gallery-image-4">
-              <img src="assets/media/img-practice-04.webp" width="2880" height="1331" loading="lazy" alt="Heller Praxisraum mit moderner Ausstattung">
-            </figure>
-            <figure class="gallery-slide" id="gallery-image-5">
-              <img src="assets/media/img-practice-05.webp" width="2880" height="1331" loading="lazy" alt="Behandlungsraum der Praxis Daniela Pommering">
-            </figure>
-            <figure class="gallery-slide" id="gallery-image-6">
-              <img src="assets/media/img-practice-06.webp" width="2880" height="1331" loading="lazy" alt="Freundlich gestalteter Bereich der Physiotherapiepraxis">
-            </figure>
-            <figure class="gallery-slide" id="gallery-image-7">
-              <img src="assets/media/img-practice-07.webp" width="2880" height="1331" loading="lazy" alt="Weitere Ansicht der Praxisräume">
-            </figure>
+          <div class="gallery-frame">
+            <div class="gallery-viewport" id="practice-gallery-viewport" tabindex="0" aria-label="Bildergalerie der Praxis" data-gallery-viewport>
+              <figure class="gallery-slide" id="gallery-image-1">
+                <img src="assets/media/img-practice-01.webp" width="2880" height="1331" loading="lazy" alt="Heller Behandlungsraum mit grüner Therapieliege">
+              </figure>
+              <figure class="gallery-slide" id="gallery-image-2">
+                <img src="assets/media/img-practice-02.webp" width="2880" height="1331" loading="lazy" alt="Einblick in die Räume der Physiotherapiepraxis">
+              </figure>
+              <figure class="gallery-slide" id="gallery-image-3">
+                <img src="assets/media/img-practice-03.webp" width="2880" height="1331" loading="lazy" alt="Moderner Therapieraum der Praxis">
+              </figure>
+              <figure class="gallery-slide" id="gallery-image-4">
+                <img src="assets/media/img-practice-04.webp" width="2880" height="1331" loading="lazy" alt="Heller Praxisraum mit moderner Ausstattung">
+              </figure>
+              <figure class="gallery-slide" id="gallery-image-5">
+                <img src="assets/media/img-practice-05.webp" width="2880" height="1331" loading="lazy" alt="Behandlungsraum der Praxis Daniela Pommering">
+              </figure>
+              <figure class="gallery-slide" id="gallery-image-6">
+                <img src="assets/media/img-practice-06.webp" width="2880" height="1331" loading="lazy" alt="Freundlich gestalteter Bereich der Physiotherapiepraxis">
+              </figure>
+              <figure class="gallery-slide" id="gallery-image-7">
+                <picture>
+                  <source media="(max-width: 48rem)" srcset="assets/media/img-practice-07-mobile.webp">
+                  <img src="assets/media/img-practice-07.webp" width="2880" height="1331" loading="lazy" alt="Weitere Ansicht der Praxisräume">
+                </picture>
+              </figure>
+            </div>
+
+            <button class="gallery-control gallery-control-previous" type="button" aria-label="Vorheriges Praxisbild anzeigen" aria-controls="practice-gallery-viewport" data-gallery-previous disabled>
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <path d="M20 6 10 16l10 10"></path>
+              </svg>
+            </button>
+            <button class="gallery-control gallery-control-next" type="button" aria-label="Nächstes Praxisbild anzeigen" aria-controls="practice-gallery-viewport" data-gallery-next>
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+                <path d="m12 6 10 10-10 10"></path>
+              </svg>
+            </button>
           </div>
 
           <div class="gallery-pagination" role="group" aria-label="Bild auswählen">
@@ -326,11 +353,14 @@
               </div>
             </li>
           </ol>
-
-          <div class="section-action">
-            <a class="button button-secondary" href="#kontakt">Termin anfragen</a>
-          </div>
         </div>
+
+        <aside class="process-cta" aria-labelledby="process-cta-title">
+          <div class="container process-cta-copy">
+            <h3 id="process-cta-title">Sie haben Fragen oder möchten einen Termin vereinbaren? Wir sind für Sie da.</h3>
+            <a class="button button-primary process-cta-button" href="#kontakt" data-callback-open>Rückruf anfordern</a>
+          </div>
+        </aside>
       </section>
 
       <section class="section faq" id="faq" aria-labelledby="faq-title">
@@ -458,5 +488,76 @@
         </div>
       </div>
     </footer>
+
+    <dialog
+      class="callback-dialog"
+      aria-labelledby="callback-dialog-title"
+      data-callback-dialog
+    >
+      <div class="callback-dialog-panel">
+        <div class="callback-form-view" data-callback-form-view>
+          <div class="callback-dialog-header">
+            <h2 id="callback-dialog-title">Rückruf anfordern</h2>
+            <button class="callback-dialog-close" type="button" aria-label="Schließen" data-callback-close>
+              <span aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <p class="callback-dialog-intro">Hinterlassen Sie Ihre Kontaktdaten. Wir melden uns telefonisch bei Ihnen.</p>
+
+          <form class="callback-form" aria-busy="false" novalidate data-callback-form>
+            <div class="callback-field">
+              <label for="callback-name">Vor- und Nachname *</label>
+              <input
+                id="callback-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                aria-describedby="callback-name-error"
+                aria-invalid="false"
+                required
+              >
+              <p class="callback-field-error" id="callback-name-error" aria-live="polite"></p>
+            </div>
+
+            <div class="callback-field">
+              <label for="callback-phone">Telefonnummer *</label>
+              <input
+                id="callback-phone"
+                name="phone"
+                type="tel"
+                autocomplete="tel"
+                inputmode="tel"
+                aria-describedby="callback-phone-error"
+                aria-invalid="false"
+                required
+              >
+              <p class="callback-field-error" id="callback-phone-error" aria-live="polite"></p>
+            </div>
+
+            <p class="callback-required-note">* Pflichtfelder</p>
+
+            <p class="callback-privacy-copy">
+              Wir verwenden Ihre Angaben zur Bearbeitung Ihrer Rückrufanfrage. Weitere Informationen finden Sie in unserer
+              <a href="datenschutz.html">Datenschutzerklärung</a>.
+            </p>
+
+            <p class="callback-form-status" role="status" aria-live="polite" data-callback-status></p>
+
+            <button class="button button-primary callback-submit" type="submit" aria-live="polite" data-callback-submit>
+              <span class="callback-submit-spinner" aria-hidden="true"></span>
+              <span data-callback-submit-label>Anfrage senden</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="callback-success" hidden data-callback-success>
+          <div class="callback-success-icon" aria-hidden="true"></div>
+          <h2 tabindex="-1" data-callback-success-title>Vielen Dank für Ihre Anfrage!</h2>
+          <p>Wir haben Ihre Rückrufanfrage erhalten und melden uns telefonisch bei Ihnen.</p>
+          <button class="button button-primary" type="button" data-callback-success-close>Schließen</button>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>

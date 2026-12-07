@@ -16,12 +16,12 @@
     '.hero-content > .hero-actions',
     '.benefits-grid > article',
     '.section-heading > *',
-    '.services .section-action',
     '.practice-heading > *',
     '.gallery-viewport',
     '.gallery-pagination',
     '.process-list',
-    '.process .section-action',
+    '.process-cta-copy > h3',
+    '.process-cta-copy > .process-cta-button',
     '.faq-layout > h2',
     '.faq-list > details',
     '.contact-details > .contact-practice-name',
@@ -31,27 +31,15 @@
     '.directions-card',
     '.footer-inner'
   ].join(',')));
+  const benefitItems = Array.from(document.querySelectorAll('.benefits-grid > article'));
   const rowRevealGrids = Array.from(document.querySelectorAll('.services-grid, .team-grid'));
   const rowRevealItems = rowRevealGrids.flatMap((grid) => Array.from(grid.children));
 
   if (revealItems.length || rowRevealItems.length) {
     const revealReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const heroDescription = document.querySelector('.hero-content > p');
-    const heroAnimationDuration = 850;
-    const heroStagger = 300;
-    let heroDescriptionReadyAt = 0;
+    const revealStagger = 90;
 
     [...revealItems, ...rowRevealItems].forEach((item) => item.classList.add('reveal-item'));
-
-    if (heroDescription) {
-      const descriptionBounds = heroDescription.getBoundingClientRect();
-      const isDescriptionVisible = descriptionBounds.top < window.innerHeight * 0.92
-        && descriptionBounds.bottom > 0;
-
-      if (isDescriptionVisible) {
-        heroDescriptionReadyAt = performance.now() + heroStagger + heroAnimationDuration;
-      }
-    }
 
     const revealVisibleItems = (items) => {
       let heroIndex = 0;
@@ -66,18 +54,10 @@
         })
         .forEach((entry) => {
           const isHeroItem = Boolean(entry.target.closest('.hero-content'));
-          const revealIndex = isHeroItem ? heroIndex++ : regularIndex++;
-          const stagger = isHeroItem ? heroStagger : 360;
-          const now = performance.now();
-          let delay = revealIndex * stagger;
-
-          if (entry.target === heroDescription) {
-            heroDescriptionReadyAt = now + delay + heroAnimationDuration;
-          }
-
-          if (entry.target.matches('.benefits-grid > article')) {
-            delay += Math.max(0, heroDescriptionReadyAt - now);
-          }
+          const isBenefitItem = entry.target.matches('.benefits-grid > article');
+          const delay = isBenefitItem
+            ? 0
+            : (isHeroItem ? heroIndex++ : regularIndex++) * revealStagger;
 
           entry.target.style.setProperty('--reveal-delay', `${Math.round(delay)}ms`);
           entry.target.classList.add('is-revealed');
@@ -90,8 +70,20 @@
       const revealObserver = new IntersectionObserver(
         (entries) => {
           const visibleEntries = entries.filter((entry) => entry.isIntersecting);
+          const isHeroTitleVisible = visibleEntries.some((entry) => entry.target.matches('.hero-content > h1'));
+          const entriesToReveal = isHeroTitleVisible
+            ? visibleEntries.filter((entry) => !entry.target.matches('.benefits-grid > article'))
+            : visibleEntries;
 
-          revealVisibleItems(visibleEntries);
+          if (isHeroTitleVisible) {
+            benefitItems.forEach((item) => {
+              item.style.setProperty('--reveal-delay', '0ms');
+              item.classList.add('is-revealed');
+              revealObserver.unobserve(item);
+            });
+          }
+
+          revealVisibleItems(entriesToReveal);
           visibleEntries.forEach((entry) => revealObserver.unobserve(entry.target));
         },
         {
@@ -127,7 +119,7 @@
 
             visibleRows.forEach((row, rowIndex) => {
               row.cards.forEach((card) => {
-                card.style.setProperty('--reveal-delay', `${rowIndex * 360}ms`);
+                card.style.setProperty('--reveal-delay', `${rowIndex * revealStagger}ms`);
                 card.classList.add('is-revealed');
                 rowRevealObserver.unobserve(card);
               });
@@ -144,28 +136,113 @@
     }
   }
 
+  const teamCards = Array.from(document.querySelectorAll('.team-card'));
+  const teamTouchInput = window.matchMedia('(hover: none), (pointer: coarse)');
+
+  teamCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      if (!teamTouchInput.matches) {
+        return;
+      }
+
+      card.classList.toggle('is-expanded');
+    });
+  });
+
+  const faqItems = Array.from(document.querySelectorAll('.faq details'));
+  const faqReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if ('animate' in Element.prototype && !faqReducedMotion.matches) {
+    faqItems.forEach((item) => {
+      const summary = item.querySelector('summary');
+      const answer = item.querySelector('p');
+      let animation = null;
+      let targetOpen = item.open;
+
+      if (!summary || !answer) {
+        return;
+      }
+
+      const animateItem = (shouldOpen) => {
+        const startHeight = item.getBoundingClientRect().height;
+
+        if (animation) {
+          animation.onfinish = null;
+          animation.cancel();
+        }
+
+        targetOpen = shouldOpen;
+        item.classList.toggle('is-collapsing', !shouldOpen);
+
+        if (shouldOpen) {
+          item.open = true;
+        }
+
+        const endHeight = shouldOpen
+          ? summary.offsetHeight + answer.offsetHeight
+          : summary.offsetHeight;
+
+        item.style.height = `${startHeight}px`;
+        item.style.overflow = 'hidden';
+        animation = item.animate(
+          { height: [`${startHeight}px`, `${endHeight}px`] },
+          { duration: 380, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+        );
+
+        animation.onfinish = () => {
+          item.open = targetOpen;
+          item.classList.remove('is-collapsing');
+          item.style.removeProperty('height');
+          item.style.removeProperty('overflow');
+          animation = null;
+        };
+      };
+
+      summary.addEventListener('click', (event) => {
+        event.preventDefault();
+        animateItem(!targetOpen);
+      });
+    });
+  }
+
   const menuToggle = document.querySelector('[data-menu-toggle]');
   const menu = document.querySelector('[data-menu]');
 
   if (menuToggle && menu) {
+    const menuToggleLabel = menuToggle.querySelector('.menu-toggle-label');
+
+    const setMenuState = (isOpen) => {
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      if (isOpen) {
+        menu.setAttribute('data-open', 'true');
+      } else {
+        menu.removeAttribute('data-open');
+      }
+      document.body.classList.toggle('menu-open', isOpen);
+
+      if (menuToggleLabel) {
+        menuToggleLabel.textContent = isOpen ? 'Menü schließen' : 'Menü öffnen';
+      }
+    };
+
     const closeMenu = () => {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menu.removeAttribute('data-open');
+      setMenuState(false);
     };
 
     menuToggle.addEventListener('click', () => {
       const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', String(!isOpen));
-      if (isOpen) {
-        menu.removeAttribute('data-open');
-      } else {
-        menu.setAttribute('data-open', 'true');
-      }
+      setMenuState(!isOpen);
     });
 
     menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMenu);
+      link.addEventListener('click', () => {
+        if (!link.hasAttribute('data-callback-open')) {
+          closeMenu();
+        }
+      });
     });
+
+    document.querySelector('.brand')?.addEventListener('click', closeMenu);
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
@@ -181,96 +258,424 @@
     });
   }
 
-  const hero = document.querySelector('[data-hero]');
+  const callbackDialog = document.querySelector('[data-callback-dialog]');
+  const callbackOpenButtons = Array.from(document.querySelectorAll('[data-callback-open]'));
 
-  if (hero) {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const animationDistance = 320;
-    const narrowingSmoothing = 0.18;
-    const expandingSmoothing = 0.32;
-    let heroFrame = 0;
-    let currentInset = 0;
-    let targetInset = 0;
+  if (callbackDialog && callbackOpenButtons.length) {
+    const callbackPanel = callbackDialog.querySelector('.callback-dialog-panel');
+    const callbackFormView = callbackDialog.querySelector('[data-callback-form-view]');
+    const callbackForm = callbackDialog.querySelector('[data-callback-form]');
+    const callbackSuccess = callbackDialog.querySelector('[data-callback-success]');
+    const callbackSuccessTitle = callbackDialog.querySelector('[data-callback-success-title]');
+    const callbackCloseButtons = callbackDialog.querySelectorAll('[data-callback-close], [data-callback-success-close]');
+    const callbackName = callbackDialog.querySelector('#callback-name');
+    const callbackPhone = callbackDialog.querySelector('#callback-phone');
+    const callbackSubmit = callbackDialog.querySelector('[data-callback-submit]');
+    const callbackSubmitLabel = callbackDialog.querySelector('[data-callback-submit-label]');
+    const callbackStatus = callbackDialog.querySelector('[data-callback-status]');
+    const callbackReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const callbackTestParameter = new URLSearchParams(window.location.search).get('callback-test');
 
-    const getMaximumInset = () => {
-      if (window.innerWidth < 768) {
-        return 0;
-      }
+    // TODO: Configure a same-origin HTTPS endpoint before enabling real production submissions.
+    const callbackFormConfig = Object.freeze({
+      endpoint: '',
+      testMode: ['localhost', '127.0.0.1'].includes(window.location.hostname),
+      testOutcome: callbackTestParameter === 'error' ? 'error' : 'success'
+    });
 
-      if (window.innerWidth < 1200) {
-        return 36;
-      }
+    let callbackLastTrigger = null;
+    let callbackScrollPosition = 0;
+    let callbackCloseTimer = 0;
+    let callbackSubmitController = null;
+    let callbackHasSubmitted = false;
+    let callbackShowingSuccess = false;
+    let callbackIsClosing = false;
 
-      return 48;
-    };
+    const callbackWait = (duration, signal) => new Promise((resolve, reject) => {
+      const timer = window.setTimeout(resolve, duration);
 
-    const updateHeroTarget = () => {
-      const scrollProgress = Math.min(Math.max(window.scrollY / animationDistance, 0), 1);
-      const progress = reducedMotion.matches ? 1 : scrollProgress;
-      const isMobile = window.innerWidth < 768;
-      targetInset = getMaximumInset() * progress;
+      signal.addEventListener('abort', () => {
+        window.clearTimeout(timer);
+        const error = new Error('Request aborted');
+        error.name = 'AbortError';
+        reject(error);
+      }, { once: true });
+    });
 
-      if (reducedMotion.matches || isMobile) {
-        currentInset = targetInset;
-        hero.style.setProperty('--hero-scroll-inset', `${currentInset.toFixed(2)}px`);
+    const submitCallbackRequest = async (payload, signal) => {
+      if (callbackFormConfig.testMode) {
+        await callbackWait(900, signal);
 
-        if (heroFrame) {
-          window.cancelAnimationFrame(heroFrame);
-          heroFrame = 0;
+        if (callbackFormConfig.testOutcome === 'error') {
+          throw new Error('Simulated callback form error');
         }
 
         return;
       }
 
-      if (!heroFrame) {
-        heroFrame = window.requestAnimationFrame(renderHeroShape);
+      if (!callbackFormConfig.endpoint) {
+        await callbackWait(400, signal);
+        throw new Error('Callback endpoint is not configured');
+      }
+
+      const response = await fetch(callbackFormConfig.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        credentials: 'same-origin',
+        signal
+      });
+
+      if (!response.ok) {
+        throw new Error('Callback request failed');
       }
     };
 
-    const renderHeroShape = () => {
-      const difference = targetInset - currentInset;
-      const smoothing = difference < 0 ? expandingSmoothing : narrowingSmoothing;
+    const isValidPhoneNumber = (value) => {
+      const normalizedValue = value.trim();
 
-      if (Math.abs(difference) < 0.05) {
-        currentInset = targetInset;
-        heroFrame = 0;
-      } else {
-        currentInset += difference * smoothing;
-        heroFrame = window.requestAnimationFrame(renderHeroShape);
+      if (!/^\+?[0-9\s()./-]+$/.test(normalizedValue)) {
+        return false;
       }
 
-      hero.style.setProperty('--hero-scroll-inset', `${currentInset.toFixed(2)}px`);
+      let bracketBalance = 0;
+      for (const character of normalizedValue) {
+        if (character === '(') bracketBalance += 1;
+        if (character === ')') bracketBalance -= 1;
+        if (bracketBalance < 0) return false;
+      }
+
+      const digits = normalizedValue.replace(/\D/g, '');
+      return bracketBalance === 0
+        && digits.length >= 6
+        && digits.length <= 15
+        && !/^(\d)\1+$/.test(digits);
     };
 
-    window.addEventListener('scroll', updateHeroTarget, { passive: true });
-    window.addEventListener('resize', updateHeroTarget);
-    reducedMotion.addEventListener('change', updateHeroTarget);
-    updateHeroTarget();
+    const setCallbackFieldError = (field, message) => {
+      const errorElement = callbackDialog.querySelector(`#${field.getAttribute('aria-describedby')}`);
+      field.setAttribute('aria-invalid', String(Boolean(message)));
+
+      if (errorElement) {
+        errorElement.textContent = message;
+      }
+    };
+
+    const validateCallbackField = (field) => {
+      const value = field.value.trim();
+      let errorMessage = '';
+
+      if (field === callbackName && !value) {
+        errorMessage = 'Bitte geben Sie Ihren Namen ein.';
+      }
+
+      if (field === callbackPhone) {
+        if (!value) {
+          errorMessage = 'Bitte geben Sie Ihre Telefonnummer ein.';
+        } else if (!isValidPhoneNumber(value)) {
+          errorMessage = 'Bitte geben Sie eine gültige Telefonnummer ein.';
+        }
+      }
+
+      setCallbackFieldError(field, errorMessage);
+      return !errorMessage;
+    };
+
+    const validateCallbackForm = () => {
+      const fields = [callbackName, callbackPhone].filter(Boolean);
+      const invalidFields = fields.filter((field) => !validateCallbackField(field));
+
+      if (invalidFields.length) {
+        invalidFields[0].focus();
+        return false;
+      }
+
+      return true;
+    };
+
+    const setCallbackSubmitting = (isSubmitting) => {
+      callbackForm.setAttribute('aria-busy', String(isSubmitting));
+      callbackSubmit.disabled = isSubmitting;
+      callbackSubmit.classList.toggle('is-loading', isSubmitting);
+      callbackSubmitLabel.textContent = isSubmitting ? 'Anfrage wird gesendet …' : 'Anfrage senden';
+      callbackName.disabled = isSubmitting;
+      callbackPhone.disabled = isSubmitting;
+    };
+
+    const clearCallbackValidation = () => {
+      [callbackName, callbackPhone].forEach((field) => setCallbackFieldError(field, ''));
+      callbackStatus.textContent = '';
+      callbackHasSubmitted = false;
+    };
+
+    const showCallbackForm = () => {
+      callbackSuccess.hidden = true;
+      callbackFormView.hidden = false;
+      callbackShowingSuccess = false;
+    };
+
+    const showCallbackSuccess = () => {
+      callbackForm.reset();
+      clearCallbackValidation();
+      callbackFormView.hidden = true;
+      callbackSuccess.hidden = false;
+      callbackShowingSuccess = true;
+      callbackSuccessTitle.focus({ preventScroll: true });
+    };
+
+    const restoreCallbackPage = () => {
+      document.body.classList.remove('callback-modal-open');
+      document.body.style.top = '';
+      window.scrollTo(0, callbackScrollPosition);
+    };
+
+    const finishCallbackClose = () => {
+      window.clearTimeout(callbackCloseTimer);
+      callbackCloseTimer = 0;
+      callbackDialog.close();
+      callbackDialog.classList.remove('is-open');
+      callbackIsClosing = false;
+      restoreCallbackPage();
+
+      if (callbackShowingSuccess) {
+        showCallbackForm();
+      }
+
+      callbackLastTrigger?.focus({ preventScroll: true });
+    };
+
+    const closeCallbackDialog = () => {
+      if (!callbackDialog.open || callbackIsClosing) return;
+
+      callbackSubmitController?.abort();
+      callbackSubmitController = null;
+      setCallbackSubmitting(false);
+      callbackIsClosing = true;
+      callbackDialog.classList.remove('is-open');
+
+      callbackCloseTimer = window.setTimeout(
+        finishCallbackClose,
+        callbackReducedMotion.matches ? 0 : 240
+      );
+    };
+
+    const openCallbackDialog = (trigger) => {
+      if (callbackDialog.open) return;
+
+      if (callbackShowingSuccess) {
+        showCallbackForm();
+      }
+
+      callbackLastTrigger = trigger;
+      callbackScrollPosition = window.scrollY;
+      document.body.style.top = `-${callbackScrollPosition}px`;
+      document.body.classList.add('callback-modal-open');
+      callbackDialog.showModal();
+
+      window.requestAnimationFrame(() => {
+        callbackDialog.classList.add('is-open');
+        callbackName.focus({ preventScroll: true });
+      });
+    };
+
+    callbackOpenButtons.forEach((button) => {
+      button.addEventListener('click', (event) => {
+        event.preventDefault();
+        openCallbackDialog(button);
+      });
+    });
+
+    callbackCloseButtons.forEach((button) => {
+      button.addEventListener('click', closeCallbackDialog);
+    });
+
+    callbackDialog.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      closeCallbackDialog();
+    });
+
+    callbackDialog.addEventListener('click', (event) => {
+      const panelBounds = callbackPanel.getBoundingClientRect();
+      const isOutsidePanel = event.clientX < panelBounds.left
+        || event.clientX > panelBounds.right
+        || event.clientY < panelBounds.top
+        || event.clientY > panelBounds.bottom;
+
+      if (isOutsidePanel) {
+        closeCallbackDialog();
+      }
+    });
+
+    [callbackName, callbackPhone].forEach((field) => {
+      field.addEventListener('input', () => {
+        if (callbackHasSubmitted || field.getAttribute('aria-invalid') === 'true') {
+          validateCallbackField(field);
+        }
+
+        callbackStatus.textContent = '';
+      });
+    });
+
+    callbackForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (callbackSubmit.disabled) return;
+
+      callbackHasSubmitted = true;
+      callbackStatus.textContent = '';
+
+      if (!validateCallbackForm()) return;
+
+      callbackSubmitController = new AbortController();
+      const currentController = callbackSubmitController;
+      setCallbackSubmitting(true);
+
+      try {
+        await submitCallbackRequest({
+          name: callbackName.value.trim(),
+          phone: callbackPhone.value.trim()
+        }, currentController.signal);
+
+        if (!currentController.signal.aborted) {
+          showCallbackSuccess();
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          callbackStatus.textContent = 'Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.';
+          callbackStatus.focus?.();
+        }
+      } finally {
+        if (callbackSubmitController === currentController) {
+          callbackSubmitController = null;
+          setCallbackSubmitting(false);
+        }
+      }
+    });
   }
 
   const gallery = document.querySelector('[data-gallery]');
 
   if (gallery) {
+    const frame = gallery.querySelector('.gallery-frame');
     const viewport = gallery.querySelector('[data-gallery-viewport]');
     const slides = Array.from(gallery.querySelectorAll('.gallery-slide'));
     const controls = Array.from(gallery.querySelectorAll('[data-gallery-index]'));
+    const previousControl = gallery.querySelector('[data-gallery-previous]');
+    const nextControl = gallery.querySelector('[data-gallery-next]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const autoplayDelay = 4000;
+    let activeIndex = 0;
+    let autoplayTimer = 0;
+    let controlTransitionTimer = 0;
+    let isGalleryVisible = !('IntersectionObserver' in window);
+    let isPointerOverGallery = false;
+    let isFocusWithinGallery = false;
 
-    const setActiveControl = (activeIndex) => {
+    const setActiveControl = (nextActiveIndex) => {
+      const boundedIndex = Math.min(Math.max(nextActiveIndex, 0), slides.length - 1);
+
       controls.forEach((control, index) => {
-        const isActive = index === activeIndex;
+        const isActive = index === boundedIndex;
         control.classList.toggle('is-active', isActive);
         control.setAttribute('aria-pressed', String(isActive));
       });
+
+      previousControl?.toggleAttribute('disabled', boundedIndex === 0);
+      nextControl?.toggleAttribute('disabled', boundedIndex === slides.length - 1);
+    };
+
+    const showSlide = (nextIndex, behavior = 'auto') => {
+      const boundedIndex = Math.min(Math.max(nextIndex, 0), slides.length - 1);
+      const slide = slides[boundedIndex];
+
+      if (slide && viewport) {
+        window.clearTimeout(controlTransitionTimer);
+        frame?.classList.toggle('is-transitioning', behavior === 'smooth');
+
+        if (behavior === 'smooth') {
+          controlTransitionTimer = window.setTimeout(() => {
+            frame?.classList.remove('is-transitioning');
+            controlTransitionTimer = 0;
+          }, 700);
+        }
+
+        activeIndex = boundedIndex;
+        setActiveControl(activeIndex);
+        viewport.scrollTo({ left: slide.offsetLeft - viewport.offsetLeft, behavior });
+      }
+    };
+
+    const stopAutoplay = () => {
+      if (autoplayTimer) {
+        window.clearTimeout(autoplayTimer);
+        autoplayTimer = 0;
+      }
+    };
+
+    const startAutoplay = () => {
+      stopAutoplay();
+
+      if (
+        reducedMotion.matches
+        || slides.length < 2
+        || !isGalleryVisible
+        || isPointerOverGallery
+        || isFocusWithinGallery
+        || document.visibilityState !== 'visible'
+      ) {
+        return;
+      }
+
+      autoplayTimer = window.setTimeout(() => {
+        const nextIndex = (activeIndex + 1) % slides.length;
+        showSlide(nextIndex, nextIndex === 0 ? 'auto' : 'smooth');
+        startAutoplay();
+      }, autoplayDelay);
+    };
+
+    const selectSlide = (nextIndex) => {
+      showSlide(nextIndex, reducedMotion.matches ? 'auto' : 'smooth');
+      startAutoplay();
     };
 
     controls.forEach((control) => {
       control.addEventListener('click', () => {
-        const slide = slides[Number(control.dataset.galleryIndex)];
-        if (slide && viewport) {
-          viewport.scrollTo({ left: slide.offsetLeft - viewport.offsetLeft, behavior: 'auto' });
-        }
+        selectSlide(Number(control.dataset.galleryIndex));
       });
     });
+
+    previousControl?.addEventListener('click', () => {
+      selectSlide(activeIndex - 1);
+    });
+
+    nextControl?.addEventListener('click', () => {
+      selectSlide(activeIndex + 1);
+    });
+
+    gallery.addEventListener('mouseenter', () => {
+      isPointerOverGallery = true;
+      stopAutoplay();
+    });
+
+    gallery.addEventListener('mouseleave', () => {
+      isPointerOverGallery = false;
+      startAutoplay();
+    });
+
+    gallery.addEventListener('focusin', () => {
+      isFocusWithinGallery = true;
+      stopAutoplay();
+    });
+
+    gallery.addEventListener('focusout', (event) => {
+      if (!gallery.contains(event.relatedTarget)) {
+        isFocusWithinGallery = false;
+        startAutoplay();
+      }
+    });
+
+    document.addEventListener('visibilitychange', startAutoplay);
+    reducedMotion.addEventListener?.('change', startAutoplay);
 
     if (viewport && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver(
@@ -280,7 +685,8 @@
             .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
           if (visibleEntry) {
-            setActiveControl(slides.indexOf(visibleEntry.target));
+            activeIndex = slides.indexOf(visibleEntry.target);
+            setActiveControl(activeIndex);
           }
         },
         { root: viewport, threshold: [0.55, 0.75] }
@@ -288,6 +694,21 @@
 
       slides.forEach((slide) => observer.observe(slide));
     }
+
+    if ('IntersectionObserver' in window) {
+      const visibilityObserver = new IntersectionObserver(
+        ([entry]) => {
+          isGalleryVisible = entry.isIntersecting;
+          startAutoplay();
+        },
+        { threshold: 0.2 }
+      );
+
+      visibilityObserver.observe(gallery);
+    }
+
+    setActiveControl(activeIndex);
+    startAutoplay();
   }
 
   const process = document.querySelector('[data-process]');
@@ -314,7 +735,7 @@
         return;
       }
 
-      startTimer = window.setTimeout(startAnimation, 3000);
+      startTimer = window.setTimeout(startAnimation, 2000);
     };
 
     const cancelPendingAnimation = () => {
