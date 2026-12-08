@@ -222,10 +222,12 @@ h3 {
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.hero-content > .hero-logo.reveal-item,
 .hero-content > h1.reveal-item {
   transform: none;
 }
 
+.hero-content > .hero-logo.reveal-item.is-revealed,
 .hero-content > h1.reveal-item.is-revealed {
   animation-duration: 1.2s;
   animation-timing-function: ease-in-out;
@@ -543,6 +545,7 @@ h3 {
 .hero-content h1 {
   max-width: 66rem;
   margin-inline: auto;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
 }
 
 .hero-content p {

@@ -55,6 +55,7 @@
   });
 
   const revealItems = Array.from(document.querySelectorAll([
+    '.hero-content > .hero-logo',
     '.hero-content > h1',
     '.hero-content > p',
     '.hero-content > .hero-actions',
@@ -87,7 +88,7 @@
     [...revealItems, ...rowRevealItems].forEach((item) => item.classList.add('reveal-item'));
 
     const revealVisibleItems = (items) => {
-      let heroIndex = 0;
+      let heroIndex = 1;
       let benefitIndex = 0;
       let regularIndex = 0;
 
@@ -100,10 +101,13 @@
         })
         .forEach((entry) => {
           const isHeroItem = Boolean(entry.target.closest('.hero-content'));
+          const isHeroLeadItem = entry.target.matches('.hero-content > .hero-logo, .hero-content > h1');
           const isBenefitItem = entry.target.matches('.benefits-grid > article');
           const delay = isBenefitItem
             ? benefitIndex++ * benefitStagger
-            : (isHeroItem ? heroIndex++ : regularIndex++) * revealStagger;
+            : isHeroLeadItem
+              ? 0
+              : (isHeroItem ? heroIndex++ : regularIndex++) * revealStagger;
 
           entry.target.style.setProperty('--reveal-delay', `${Math.round(delay)}ms`);
           entry.target.classList.add('is-revealed');
