@@ -526,7 +526,7 @@ h3 {
 
 .hero-overlay {
   z-index: -1;
-  background: rgba(32, 25, 30, 0.5);
+  background: rgb(32 25 30 / 40%);
 }
 
 .hero-content {
@@ -1889,6 +1889,27 @@ body.callback-modal-open {
     width: 10.5rem;
   }
 
+  .js .site-header[data-mobile-logo-transition] .brand {
+    opacity: var(--mobile-header-logo-opacity, 0);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.2s ease,
+      visibility 0s linear 0.2s;
+  }
+
+  .js .site-header[data-mobile-logo-transition].is-mobile-logo-visible .brand,
+  .js .menu-open .site-header[data-mobile-logo-transition] .brand {
+    opacity: var(--mobile-header-logo-opacity, 1);
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .js .menu-open .site-header[data-mobile-logo-transition] .brand {
+    opacity: 1;
+  }
+
   .header-inner {
     min-height: 4.5rem;
   }
@@ -2060,6 +2081,13 @@ body.callback-modal-open {
     padding-block: var(--space-60);
   }
 
+  .hero-logo {
+    height: 3.5rem;
+    scale: var(--mobile-hero-logo-scale, 1);
+    transform-origin: center;
+    will-change: scale;
+  }
+
   .hero-content p {
     font-size: 1.125rem;
     line-height: 1.555;
@@ -2080,8 +2108,12 @@ body.callback-modal-open {
   }
 
   .benefits article {
-    padding: var(--space-24) 0;
+    padding: var(--space-16) 0;
     text-align: center;
+  }
+
+  .benefits {
+    padding-block: var(--space-24);
   }
 
   .service-card {
@@ -2302,6 +2334,15 @@ body.callback-modal-open {
   .step-number,
   .process-list li::after {
     transition: none;
+  }
+
+  .js .site-header[data-mobile-logo-transition] .brand {
+    transition: none;
+  }
+
+  .hero-logo {
+    scale: 1;
+    will-change: auto;
   }
 
   .team-card::before,

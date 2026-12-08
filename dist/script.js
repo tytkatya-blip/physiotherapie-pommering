@@ -22,12 +22,59 @@
   const header = document.querySelector('[data-header]');
 
   if (header) {
+    const headerBrandImage = header.querySelector('.brand img');
+    const heroLogo = document.querySelector('.hero-logo');
+    const mobileLogoQuery = window.matchMedia('(max-width: 48rem)');
+    const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const hasMobileLogoTransition = Boolean(
+      header.hasAttribute('data-mobile-logo-transition') && heroLogo && headerBrandImage
+    );
+    let mobileLogoAnimationFrame = 0;
+
     const updateHeaderShadow = () => {
       header.classList.toggle('is-scrolled', window.scrollY > 0);
     };
 
-    window.addEventListener('scroll', updateHeaderShadow, { passive: true });
-    updateHeaderShadow();
+    const updateMobileLogoTransition = () => {
+      mobileLogoAnimationFrame = 0;
+
+      if (!hasMobileLogoTransition || !mobileLogoQuery.matches) {
+        header.classList.remove('is-mobile-logo-visible');
+        header.style.removeProperty('--mobile-header-logo-opacity');
+        heroLogo?.style.removeProperty('--mobile-hero-logo-scale');
+        return;
+      }
+
+      const heroLogoHeight = heroLogo.getBoundingClientRect().height;
+      const headerLogoHeight = headerBrandImage.getBoundingClientRect().height;
+      const transitionDistance = Math.max(heroLogoHeight * 3, 1);
+      const scrollProgress = Math.min(Math.max(window.scrollY / transitionDistance, 0), 1);
+      const minimumHeroLogoScale = Math.min(Math.max(headerLogoHeight / heroLogoHeight, 0.75), 0.95);
+      const headerLogoProgress = reducedMotionQuery.matches
+        ? Number(scrollProgress >= 1)
+        : Math.min(Math.max((scrollProgress - 0.35) / 0.65, 0), 1);
+      const heroLogoScale = reducedMotionQuery.matches
+        ? 1
+        : 1 - ((1 - minimumHeroLogoScale) * scrollProgress);
+
+      header.style.setProperty('--mobile-header-logo-opacity', headerLogoProgress.toFixed(3));
+      heroLogo.style.setProperty('--mobile-hero-logo-scale', heroLogoScale.toFixed(3));
+      header.classList.toggle('is-mobile-logo-visible', headerLogoProgress > 0);
+    };
+
+    const requestHeaderUpdate = () => {
+      updateHeaderShadow();
+
+      if (!mobileLogoAnimationFrame) {
+        mobileLogoAnimationFrame = window.requestAnimationFrame(updateMobileLogoTransition);
+      }
+    };
+
+    window.addEventListener('scroll', requestHeaderUpdate, { passive: true });
+    window.addEventListener('resize', requestHeaderUpdate, { passive: true });
+    mobileLogoQuery.addEventListener('change', requestHeaderUpdate);
+    reducedMotionQuery.addEventListener('change', requestHeaderUpdate);
+    requestHeaderUpdate();
   }
 
   document.querySelectorAll('.brand, .footer-brand').forEach((logoLink) => {
