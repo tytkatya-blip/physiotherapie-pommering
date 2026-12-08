@@ -534,6 +534,12 @@ h3 {
   text-align: center;
 }
 
+.hero-logo {
+  width: auto;
+  height: clamp(3rem, 6.667vw, 6rem);
+  margin: 0 auto clamp(var(--space-24), 3.333vw, var(--space-48));
+}
+
 .hero-content h1 {
   max-width: 66rem;
   margin-inline: auto;
