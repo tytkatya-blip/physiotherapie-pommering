@@ -79,6 +79,10 @@
 
   document.querySelectorAll('.brand, .footer-brand').forEach((logoLink) => {
     logoLink.addEventListener('click', (event) => {
+      if (!document.getElementById('top')) {
+        return;
+      }
+
       if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
         return;
       }

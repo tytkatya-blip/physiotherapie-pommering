@@ -4,34 +4,84 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="color-scheme" content="only light">
     <meta name="theme-color" content="#4A285E">
-    <title>Impressum – Entwicklungsplatzhalter | Praxis Daniela Pommering</title>
+    <title>Impressum | Praxis Daniela Pommering</title>
     <link rel="icon" href="assets/media/logo-favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/Lato-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
+    <script>document.documentElement.classList.add('js');</script>
+    <script src="script.js" defer></script>
   </head>
   <body class="legal-page">
     <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-    <header class="site-header">
+
+    <header class="site-header" data-header>
       <div class="container header-inner">
-        <a class="brand" href="index.html" aria-label="Zur Startseite">
+        <a class="brand" href="index.html" aria-label="Praxis Daniela Pommering – Startseite">
           <img src="assets/media/logo.svg" width="210" height="60" alt="Praxis für Physiotherapie Daniela Pommering">
         </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" data-menu-toggle>
+          <span class="menu-toggle-lines" aria-hidden="true"></span>
+          <span class="menu-toggle-label">Menü</span>
+        </button>
+
+        <nav class="site-nav" id="site-navigation" aria-label="Hauptnavigation" data-menu>
+          <a href="index.html#leistungen">Leistungen</a>
+          <a href="index.html#team">Team</a>
+          <a href="index.html#praxis">Praxis</a>
+          <a href="index.html#faq">Fragen</a>
+          <a href="index.html#kontakt">Kontakt</a>
+          <span class="nav-divider" aria-hidden="true"></span>
+          <a class="button button-primary header-cta" href="tel:+4942823945">
+            <img class="phone-icon" src="assets/media/icon-phone.svg" width="20" height="20" alt="">
+            <span>+49 4282 3945</span>
+          </a>
+        </nav>
       </div>
     </header>
+
     <main id="main-content" class="section">
-      <div class="container legal-content">
+      <article class="container legal-content">
+        <p class="legal-back-link"><a href="index.html">← Zurück zur Startseite</a></p>
         <h1>Impressum</h1>
-        <p class="legal-notice"><strong>Entwicklungsplatzhalter:</strong> Diese Seite ist nicht zur Veröffentlichung als finales Impressum freigegeben. Die rechtlich erforderlichen Angaben müssen vor dem Produktionsstart durch die Praxis bereitgestellt und geprüft werden.</p>
-        <h2>Bereits bestätigte Praxisdaten</h2>
-        <p>Praxis für Physiotherapie Daniela Pommering<br>Kampweg 9<br>27419 Sittensen</p>
-        <p>Telefon: <a href="tel:+4942823945">+49 4282 3945</a></p>
-        <p><a href="index.html">Zurück zur Startseite</a></p>
-      </div>
+
+        <p>Daniela Pommering<br>Praxis für Physiotherapie<br>Kampweg 9<br>27419 Sittensen</p>
+
+        <h2>Kontakt</h2>
+        <p>
+          Telefon: <a href="tel:+4942823945">042823945</a><br>
+          Telefax: 042825936556<br>
+          E-Mail: <a href="mailto:physio-pommering@t-online.de">physio-pommering@t-online.de</a>
+        </p>
+
+        <h2>Umsatzsteuer-ID</h2>
+        <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br>52/134/02271</p>
+
+        <h2>Aufsichtsbehörde</h2>
+        <p>Niedersächsisches Landesamt für Soziales, Jugend und Familie<br>Domhof 1<br>31134 Hildesheim</p>
+        <p><a href="https://soziales.niedersachsen.de" target="_blank" rel="noopener noreferrer">https://soziales.niedersachsen.de</a></p>
+
+        <h2>Berufsbezeichnung und berufsrechtliche Regelungen</h2>
+        <h3>Berufsbezeichnung:</h3>
+        <p>Physiotherapeutin</p>
+
+        <h3>Verliehen in:</h3>
+        <p>Niedersachsen</p>
+
+        <h3>Es gelten folgende berufsrechtliche Regelungen:</h3>
+        <p>Masseur- und Physiotherapeutengesetz<br>einsehbar unter: [Link zur berufsrechtlichen Regelung]</p>
+
+        <h2>Verbraucherstreitbeilegung/<wbr>Universalschlichtungsstelle</h2>
+        <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+      </article>
     </main>
+
     <footer class="site-footer">
       <div class="container footer-inner">
         <div class="footer-main">
-          <a class="footer-brand" href="index.html" aria-label="Zur Startseite">
+          <a class="footer-brand" href="index.html" aria-label="Praxis Daniela Pommering – Startseite">
             <img src="assets/media/logo-footer.svg" width="210" height="60" alt="Praxis für Physiotherapie Daniela Pommering">
           </a>
           <div class="footer-contact">

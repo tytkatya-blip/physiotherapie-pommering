@@ -18,8 +18,8 @@ dist/                  Deployable Cloudflare Pages output
   assets/fonts/        Local font files and licenses
   assets/media/        Deployment copies of approved media
   index.html           Landing page
-  impressum.html       Development-only legal placeholder
-  datenschutz.html     Development-only legal placeholder
+  impressum.html       Client-supplied legal text (noindex pending approval)
+  datenschutz.html     Client-supplied privacy text (noindex pending approval)
   styles.css           Design tokens and responsive styles
   script.js            Accessible menu and gallery behavior
 media/                 Original supplied media; preserve unchanged
@@ -50,7 +50,7 @@ Do not deploy until the legal copy and the remaining content in `TODO.md` have b
 
 ## Current phase
 
-Phase 1 includes the complete responsive static layout, basic accessible interactions, and the approved CSS-only hero background slideshow. Other animations, automatic carousels, booking systems, form backends, analytics, tracking, and third-party embeds are intentionally excluded.
+Phase 1 includes the complete responsive static layout, basic accessible interactions, and the approved CSS-only hero background slideshow. The callback form is retained only as an inert HTML template: it has no visible entry point and cannot submit data. Booking systems, form backends, analytics, tracking, and automatically loaded third-party embeds are intentionally excluded.
 
 The hero cycles through the three supplied images with a three-second hold, one-second crossfade, and slow 15% zoom. It is 150px taller than the original hero on desktop and 120px taller on tablet/mobile. Visitors who prefer reduced motion see the first image as a static background.
 

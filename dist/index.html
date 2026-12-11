@@ -3,18 +3,19 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="only light">
     <meta name="theme-color" content="#4A285E">
     <title>Physiotherapie in Sittensen | Praxis Daniela Pommering</title>
     <meta
       name="description"
-      content="Praxis für Physiotherapie Daniela Pommering in Sittensen. Individuelle Betreuung, Krankengymnastik, Manuelle Therapie und weitere physiotherapeutische Leistungen."
+      content="Praxis für Physiotherapie Daniela Pommering in Sittensen. Physiotherapie, Manuelle Lymphdrainage, Bobath-Therapie und weitere Leistungen."
     >
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
     <meta property="og:title" content="Physiotherapie in Sittensen | Praxis Daniela Pommering">
     <meta
       property="og:description"
-      content="Individuelle Betreuung, Krankengymnastik, Manuelle Therapie und weitere physiotherapeutische Leistungen in Sittensen."
+      content="Individuelle Betreuung, Physiotherapie, Manuelle Lymphdrainage, Bobath-Therapie und weitere Leistungen in Sittensen."
     >
     <meta property="og:image" content="assets/media/hero-img-01.webp">
     <link rel="icon" href="assets/media/logo-favicon.svg" type="image/svg+xml">
@@ -45,9 +46,15 @@
           },
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Wednesday", "Thursday"],
+            "dayOfWeek": "Wednesday",
             "opens": "08:00",
             "closes": "19:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Thursday",
+            "opens": "08:00",
+            "closes": "18:30"
           },
           {
             "@type": "OpeningHoursSpecification",
@@ -62,7 +69,7 @@
   <body>
     <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
 
-    <header class="site-header" data-header data-mobile-logo-transition>
+    <header class="site-header" data-header>
       <div class="container header-inner">
         <a class="brand" href="#top" aria-label="Praxis Daniela Pommering – Startseite">
           <img src="assets/media/logo.svg" width="210" height="60" alt="Praxis für Physiotherapie Daniela Pommering">
@@ -86,11 +93,10 @@
           <a href="#faq">Fragen</a>
           <a href="#kontakt">Kontakt</a>
           <span class="nav-divider" aria-hidden="true"></span>
-          <a class="phone-link" href="tel:+4942823945">
+          <a class="button button-primary header-cta" href="tel:+4942823945">
             <img class="phone-icon" src="assets/media/icon-phone.svg" width="20" height="20" alt="">
             <span>+49 4282 3945</span>
           </a>
-          <a class="button button-primary header-cta" href="#kontakt" data-callback-open>Rückruf anfordern</a>
         </nav>
       </div>
     </header>
@@ -136,8 +142,8 @@
             <h1 id="hero-title">Physiotherapie für mehr Beweglichkeit und Lebensqualität</h1>
             <p>Individuelle Behandlung, persönliche Betreuung und ganzheitliche Therapie – für Ihre Gesundheit und Ihr Wohlbefinden.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#kontakt" data-callback-open>Rückruf anfordern</a>
-              <a class="button button-outline" href="#leistungen">Unsere Leistungen</a>
+              <a class="button button-primary" href="#team">Team</a>
+              <a class="button button-outline" href="#leistungen">Leistungen</a>
             </div>
           </div>
         </section>
@@ -153,9 +159,8 @@
             <h2>Ganzheitlicher Ansatz</h2>
             <p>Beschwerden verstehen und nachhaltig behandeln.</p>
           </article>
-          <article>
+          <article class="benefit-copy-pending">
             <h2>Moderne Praxis</h2>
-            <p>Angenehme Räume und zeitgemäße Ausstattung.</p>
           </article>
           <article>
             <h2>Erfahrung &amp; Kompetenz</h2>
@@ -168,43 +173,42 @@
         <div class="container">
           <div class="section-heading section-heading-centered">
             <h2 id="services-title">Leistungen</h2>
-            <p>Ein zentrales Angebot für Ihre Gesundheit – individuell, wirksam und fachlich fundiert.</p>
+            <p>Wir bieten folgende Leistungen:</p>
           </div>
 
           <div class="services-grid">
             <article class="service-card">
-              <img class="service-card-icon" src="assets/media/icon-service-01.svg" width="58" height="56" alt="" aria-hidden="true">
-              <h3>Krankengymnastik</h3>
-              <p>Beweglichkeit fördern und Beschwerden gezielt behandeln.</p>
+              <h3>Physiotherapie</h3>
               <img class="service-card-decoration" src="assets/media/decor-service-01.svg" width="107" height="248" alt="" aria-hidden="true">
             </article>
             <article class="service-card">
-              <img class="service-card-icon" src="assets/media/icon-service-02.svg" width="56" height="56" alt="" aria-hidden="true">
-              <h3>Manuelle Therapie</h3>
-              <p>Bewegungsstörungen lösen und die Funktion verbessern.</p>
+              <h3>Manuelle Lymphdrainage</h3>
             </article>
             <article class="service-card">
-              <img class="service-card-icon" src="assets/media/icon-service-03.svg" width="56" height="56" alt="" aria-hidden="true">
-              <h3>Klassische Massagetherapie</h3>
-              <p>Verspannungen lösen und das Wohlbefinden steigern.</p>
-              <img class="service-card-decoration service-card-decoration-03" src="assets/media/decor-service-03.svg" width="116" height="248" alt="" aria-hidden="true">
-            </article>
-            <article class="service-card">
-              <img class="service-card-icon" src="assets/media/icon-service-04.svg" width="57" height="56" alt="" aria-hidden="true">
-              <h3>Lymphdrainage</h3>
-              <p>Den Lymphfluss anregen und Schwellungen reduzieren.</p>
+              <h3>Bobath-Therapie Kinder</h3>
               <img class="service-card-decoration service-card-decoration-04" src="assets/media/decor-service-04.svg" width="118" height="248" alt="" aria-hidden="true">
             </article>
             <article class="service-card">
-              <img class="service-card-icon" src="assets/media/icon-service-05.svg" width="57" height="56" alt="" aria-hidden="true">
-              <h3>Wärme- &amp; Kältetherapie</h3>
-              <p>Muskelverspannungen lockern und die Regeneration unterstützen.</p>
+              <h3>Bobath-Therapie Erwachsene</h3>
+              <img class="service-card-decoration service-card-decoration-03" src="assets/media/decor-service-03.svg" width="116" height="248" alt="" aria-hidden="true">
             </article>
             <article class="service-card">
-              <img class="service-card-icon" src="assets/media/icon-service-06.svg" width="58" height="56" alt="" aria-hidden="true">
-              <h3>Weitere Leistungen</h3>
-              <p>z. B. Kinesio-Taping, Hausbesuche und individuelle Therapieangebote.</p>
+              <h3>Klassische Massagetherapie</h3>
+            </article>
+            <article class="service-card">
+              <h3>Wärme- &amp; Kältetherapie</h3>
+              <img class="service-card-decoration" src="assets/media/decor-service-01.svg" width="107" height="248" alt="" aria-hidden="true">
+            </article>
+            <article class="service-card">
+              <h3>Elektrotherapie/<wbr>Ultraschall</h3>
               <img class="service-card-decoration service-card-decoration-06" src="assets/media/decor-service-06.svg" width="107" height="248" alt="" aria-hidden="true">
+            </article>
+            <article class="service-card">
+              <h3>Schlingentischtherapie</h3>
+            </article>
+            <article class="service-card">
+              <h3>Hausbesuche nach Absprache</h3>
+              <img class="service-card-decoration service-card-decoration-04" src="assets/media/decor-service-04.svg" width="118" height="248" alt="" aria-hidden="true">
             </article>
           </div>
 
@@ -215,7 +219,6 @@
         <div class="container">
           <div class="section-heading section-heading-centered">
             <h2 id="team-title">Das Team</h2>
-            <p>Ein zentrales Angebot für Ihre Gesundheit – individuell, wirksam und fachlich fundiert.</p>
           </div>
 
           <div class="team-grid">
@@ -224,47 +227,45 @@
               <div class="team-card-copy">
                 <h3>Daniela Pommering</h3>
                 <p class="team-card-role">Inhaberin &amp; Physiotherapeutin</p>
-                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
+                <p class="team-card-description">Bobath Kinder, Manuelle Lymphdrainage, Pörnbacher</p>
               </div>
             </article>
             <article class="team-card" tabindex="0">
-              <img src="assets/media/team-02.webp" width="615" height="630" loading="lazy" alt="Porträt eines Teammitglieds der Praxis">
+              <img src="assets/media/team-02.webp" width="615" height="630" loading="lazy" alt="Porträt von Katharina Baumann">
               <div class="team-card-copy">
-                <h3>Teammitglied</h3>
-                <p class="team-card-role">Physiotherapeutin</p>
-                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
+                <h3>Katharina Baumann</h3>
+                <p class="team-card-role">Schwerpunkte</p>
+                <p class="team-card-description">Manuelle Lymphdrainage, Narbenbehandlung, Kinesiologisches Taping</p>
               </div>
             </article>
             <article class="team-card" tabindex="0">
-              <img src="assets/media/team-03.webp" width="615" height="630" loading="lazy" alt="Porträt eines Teammitglieds der Praxis">
+              <img src="assets/media/team-03.webp" width="615" height="630" loading="lazy" alt="Porträt von Esther Lange-Bredehöft">
               <div class="team-card-copy">
-                <h3>Teammitglied</h3>
-                <p class="team-card-role">Physiotherapeutin</p>
-                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
+                <h3>Esther Lange-Bredehöft</h3>
+                <p class="team-card-role">Schwerpunkte</p>
+                <p class="team-card-description">Bobath Erwachsene, Manuelle Lymphdrainage</p>
               </div>
             </article>
             <article class="team-card" tabindex="0">
-              <img src="assets/media/team-04.webp" width="615" height="630" loading="lazy" alt="Porträt eines Teammitglieds der Praxis">
+              <img src="assets/media/team-04.webp" width="615" height="630" loading="lazy" alt="Porträt von Angela Brammerloh">
               <div class="team-card-copy">
-                <h3>Teammitglied</h3>
-                <p class="team-card-role">Physiotherapeutin</p>
-                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
+                <h3>Angela Brammerloh</h3>
+                <p class="team-card-role">Rezeption</p>
               </div>
             </article>
             <article class="team-card" tabindex="0">
-              <img src="assets/media/team-05.webp" width="615" height="630" loading="lazy" alt="Porträt eines Teammitglieds der Praxis">
+              <img src="assets/media/team-05.webp" width="615" height="630" loading="lazy" alt="Porträt von Katja Oezermann">
               <div class="team-card-copy">
-                <h3>Teammitglied</h3>
-                <p class="team-card-role">Physiotherapeutin</p>
-                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
+                <h3>Katja Oezermann</h3>
+                <p class="team-card-role">Masseurin &amp; med. Bademeisterin</p>
+                <p class="team-card-description">Manuelle Lymphdrainage &amp; Tape, Kraniofaziale Therapie</p>
               </div>
             </article>
             <article class="team-card" tabindex="0">
-              <img src="assets/media/team-06.webp" width="615" height="630" loading="lazy" alt="Porträt eines Teammitglieds der Praxis">
+              <img src="assets/media/team-06.webp" width="615" height="630" loading="lazy" alt="Porträt von Paulina Piechoczki-Pogorzalski">
               <div class="team-card-copy">
-                <h3>Teammitglied</h3>
-                <p class="team-card-role">Physiotherapeutin</p>
-                <p class="team-card-description">Staatlich anerkannte Physiotherapeutin mit Schwerpunkt auf individueller, ganzheitlicher Behandlung.</p>
+                <h3>Paulina Piechoczki-<wbr>Pogorzalski</h3>
+                <p class="team-card-role">Rezeption</p>
               </div>
             </article>
           </div>
@@ -335,53 +336,13 @@
         </div>
       </section>
 
-      <section class="section process" aria-labelledby="process-title" data-process>
-        <div class="container">
-          <div class="section-heading section-heading-centered">
-            <h2 id="process-title">So läuft Ihr erster Termin ab</h2>
-            <p>Ein zentrales Angebot für Ihre Gesundheit – individuell, wirksam und fachlich fundiert.</p>
-          </div>
-
-          <ol class="process-list">
-            <li>
-              <span class="step-number" aria-hidden="true">1</span>
-              <div>
-                <h3>Termin vereinbaren</h3>
-                <p>Kontaktieren Sie uns einfach online, telefonisch oder per E-Mail.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-number" aria-hidden="true">2</span>
-              <div>
-                <h3>Erstgespräch</h3>
-                <p>Wir besprechen Ihre Beschwerden, Ziele und die passende Therapie.</p>
-              </div>
-            </li>
-            <li>
-              <span class="step-number" aria-hidden="true">3</span>
-              <div>
-                <h3>Individueller Behandlungsplan</h3>
-                <p>Wir erstellen einen auf Sie abgestimmten Therapieplan.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <aside class="process-cta" aria-labelledby="process-cta-title">
-          <div class="container process-cta-copy">
-            <h3 id="process-cta-title">Sie haben Fragen oder möchten einen Termin vereinbaren? Wir sind für Sie da.</h3>
-            <a class="button button-primary process-cta-button" href="#kontakt" data-callback-open>Rückruf anfordern</a>
-          </div>
-        </aside>
-      </section>
-
       <section class="section faq" id="faq" aria-labelledby="faq-title">
         <div class="container faq-layout">
           <h2 id="faq-title">Häufige Fragen</h2>
           <div class="faq-list">
             <details>
               <summary>Benötige ich eine ärztliche Verordnung?</summary>
-              <p>Für physiotherapeutische Behandlungen im Rahmen der gesetzlichen Krankenversicherung benötigen Sie in der Regel eine ärztliche Verordnung. Gerne informieren wir Sie über die Voraussetzungen für Ihre Behandlung.</p>
+              <p>Ja – ärztliches Rezept vorab.</p>
             </details>
             <details>
               <summary>Wie lange dauert eine Behandlung?</summary>
@@ -389,11 +350,7 @@
             </details>
             <details>
               <summary>Welche Kosten übernimmt die Krankenkasse?</summary>
-              <p>Bei einer ärztlich verordneten Behandlung übernimmt die gesetzliche Krankenkasse in der Regel die vorgesehenen Behandlungskosten. Je nach Versicherungsstatus können gesetzliche Zuzahlungen anfallen.</p>
-            </details>
-            <details>
-              <summary>Kann ich auch ohne Verordnung kommen?</summary>
-              <p>Ob eine Behandlung ohne ärztliche Verordnung möglich ist, hängt von der gewünschten Leistung und den jeweiligen Voraussetzungen ab. Bitte kontaktieren Sie uns, damit wir dies gemeinsam klären können.</p>
+              <p>Pro Rezept fällt eine gesetzliche Zuzahlung an.</p>
             </details>
           </div>
         </div>
@@ -403,7 +360,6 @@
         <div class="container">
           <div class="section-heading section-heading-centered contact-heading">
             <h2 id="contact-title">Kontakt</h2>
-            <p>Ein zentrales Angebot für Ihre Gesundheit – individuell, wirksam und fachlich fundiert.</p>
           </div>
 
           <div class="contact-layout">
@@ -420,25 +376,23 @@
                   <h3>Telefon</h3>
                   <p><a href="tel:+4942823945">+49 4282 3945</a></p>
                 </article>
+
+                <article class="contact-item contact-email">
+                  <h3>E-Mail</h3>
+                  <p><a href="mailto:physio-pommering@t-online.de">physio-pommering@t-online.de</a></p>
+                </article>
               </div>
 
               <article class="contact-item contact-hours">
                 <h3>Öffnungszeiten</h3>
                 <dl>
                   <div><dt>Mo – Di</dt><dd>08:00–18:30</dd></div>
-                  <div><dt>Mi – Do</dt><dd>08:00–19:00</dd></div>
+                  <div><dt>Mi</dt><dd>08:00–19:00</dd></div>
+                  <div><dt>Do</dt><dd>08:00–18:30</dd></div>
                   <div><dt>Fr</dt><dd>08:00–13:00</dd></div>
                   <div><dt>Sa – So</dt><dd>geschlossen</dd></div>
                 </dl>
               </article>
-
-              <div class="contact-social">
-                <h3>Social media</h3>
-                <div class="social-icons" aria-label="Social Media">
-                  <img class="social-icon" src="assets/media/instagram.svg" width="24" height="24" alt="Instagram">
-                  <img class="social-icon" src="assets/media/whatsapp.svg" width="24" height="24" alt="WhatsApp">
-                </div>
-              </div>
             </div>
 
             <div
@@ -501,11 +455,13 @@
       </div>
     </footer>
 
-    <dialog
-      class="callback-dialog"
-      aria-labelledby="callback-dialog-title"
-      data-callback-dialog
-    >
+    <!-- Inactive source component retained for a possible later project phase. -->
+    <template id="callback-form-component">
+      <dialog
+        class="callback-dialog"
+        aria-labelledby="callback-dialog-title"
+        data-callback-dialog
+      >
       <div class="callback-dialog-panel">
         <div class="callback-form-view" data-callback-form-view>
           <div class="callback-dialog-header">
@@ -570,6 +526,7 @@
           <button class="button button-primary" type="button" data-callback-success-close>Schließen</button>
         </div>
       </div>
-    </dialog>
+      </dialog>
+    </template>
   </body>
 </html>
